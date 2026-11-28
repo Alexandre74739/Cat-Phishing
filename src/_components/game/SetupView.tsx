@@ -13,6 +13,7 @@ import { CardBack } from "./cards/CardBack";
 import { GameFrame } from "./frame/GameFrame";
 import { RosterList } from "./RosterList";
 import { PlayersNeeded } from "./PlayersNeeded";
+import { PrintCardsButton } from "./print/PrintCardsButton";
 import { PartyTable } from "./table/PartyTable";
 import type { PartyTexts } from "./types";
 
@@ -80,6 +81,7 @@ export function SetupView({
         <Button variant="paper" icon="rules" onClick={onRules}>
           <span className="sr-only">{setup.rules}</span>
         </Button>
+        <PrintCardsButton texts={texts.print} />
         {ready ? (
           <Button variant="orange" icon="play" fullWidth onClick={onStart}>
             {setup.start}

@@ -1,8 +1,15 @@
 import Image from "next/image";
-import { cardHeight, cardImage, cardWidth, type CardId } from "@/lib/cards";
+import {
+  cardHeight,
+  cardImage,
+  cardWidth,
+  type CardId,
+  type CardLanguage,
+} from "@/lib/cards";
 
 type GameCardProps = {
   card: CardId;
+  lang?: CardLanguage;
   alt?: string;
   sizes?: string;
   className?: string;
@@ -10,6 +17,7 @@ type GameCardProps = {
 
 export function GameCard({
   card,
+  lang,
   alt = "",
   sizes = "128px",
   className = "",
@@ -17,7 +25,7 @@ export function GameCard({
   return (
     <span className={`block rounded-xl ${className}`}>
       <Image
-        src={cardImage(card)}
+        src={cardImage(card, lang)}
         alt={alt}
         width={cardWidth}
         height={cardHeight}

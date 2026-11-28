@@ -1,4 +1,4 @@
-import type { CardId } from "@/lib/cards";
+import type { CardId, CardLanguage, PrintPaper } from "@/lib/cards";
 
 export type SlideIcon =
   "setup" | "call" | "catware" | "breach" | "cards" | "win";
@@ -24,6 +24,18 @@ export type TableTexts = {
   holder: string;
   first: string;
   empty: string;
+};
+
+export type PrintTexts = {
+  open: string;
+  title: string;
+  intro: string;
+  language: string;
+  languages: Record<CardLanguage, string>;
+  paper: string;
+  papers: Record<PrintPaper, string>;
+  tips: string[];
+  close: string;
 };
 
 export type PartyTexts = {
@@ -53,6 +65,7 @@ export type PartyTexts = {
     start: string;
     rules: string;
   };
+  print: PrintTexts;
   side: { title: string; open: string; close: string };
   table: TableTexts;
   toolbar: { rules: string; newGame: string };

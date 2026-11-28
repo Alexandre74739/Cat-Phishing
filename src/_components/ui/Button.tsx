@@ -29,6 +29,7 @@ type ButtonProps = {
   icon?: ButtonIcon;
   iconSide?: "start" | "end";
   expanded?: boolean;
+  download?: boolean;
   type?: "button" | "submit";
   disabled?: boolean;
   fullWidth?: boolean;
@@ -44,6 +45,7 @@ export function Button({
   icon,
   iconSide = "start",
   expanded,
+  download,
   type = "button",
   disabled,
   fullWidth,
@@ -81,6 +83,14 @@ export function Button({
       >
         {content}
       </button>
+    );
+  }
+
+  if (download) {
+    return (
+      <a href={href} download onClick={handleClick} className={classes}>
+        {content}
+      </a>
     );
   }
 
