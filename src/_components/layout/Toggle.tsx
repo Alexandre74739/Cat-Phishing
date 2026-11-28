@@ -21,7 +21,7 @@ const isPlainClick = (event: MouseEvent) =>
   !event.shiftKey &&
   !event.altKey;
 
-export function LangSwitch({ label }: { label: string }) {
+export function Toggle({ label }: { label: string }) {
   const current = useLang();
   const path = useLocalPathname();
   const pill = useId();
@@ -55,9 +55,8 @@ export function LangSwitch({ label }: { label: string }) {
           lang={lang}
           aria-current={lang === current ? "true" : undefined}
           onClick={(event) => choose(event, lang)}
-          whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.9 }}
-          className={`relative isolate grid min-h-10 min-w-14 place-items-center rounded-full px-3 uppercase transition-colors duration-200 ${lang === selected ? "text-paper" : "text-ink hover:text-grape"}`}
+          className={`relative isolate grid min-h-10 min-w-14 place-items-center rounded-full px-3 uppercase transition-colors duration-200 ${lang === selected ? "text-paper" : "text-ink hover:bg-lilac"}`}
         >
           {lang === selected && (
             <motion.span

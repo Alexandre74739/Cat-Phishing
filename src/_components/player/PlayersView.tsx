@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { LangSwitch } from "@/_components/layout/LangSwitch";
+import { Toggle } from "@/_components/layout/Toggle";
 import { Button } from "@/_components/ui/Button";
 import { usePlayers } from "@/hooks/usePlayers";
 import type { PlayerTexts } from "@/lib/playerTexts";
@@ -72,7 +72,7 @@ export function PlayersView({
           <span className="font-ui text-lg font-bold">
             {texts.players.language}
           </span>
-          <LangSwitch label={texts.players.language} />
+          <Toggle label={texts.players.language} />
         </div>
       </div>
     </>
