@@ -2,8 +2,10 @@
 
 import { Check, Lock, Star } from "lucide-react";
 import { motion } from "motion/react";
+import { useLang } from "@/hooks/useLang";
 import { badges } from "@/lib/badges";
 import { fillText } from "@/lib/fillText";
+import { itemName, localizeBadge } from "@/lib/i18n/content";
 import type { Outfit, OutfitItem, Slot } from "@/lib/outfits";
 import { ItemArt } from "./ItemArt";
 import type { WardrobeTexts } from "./types";
@@ -25,10 +27,12 @@ export function ItemCard({
   texts,
   onChoose,
 }: ItemCardProps) {
+  const lang = useLang();
   const isWorn = outfit[slot] === item.id;
+  const name = itemName(item, lang);
   const badge = badges.find(({ id }) => id === item.badge);
   const lock = badge
-    ? fillText(texts.lockBadge, { badge: badge.name })
+    ? fillText(texts.lockBadge, { badge: localizeBadge(badge, lang).name })
     : fillText(texts.lockStars, { count: item.stars });
 
   return (
@@ -38,9 +42,7 @@ export function ItemCard({
       whileTap={open ? { scale: 0.94 } : undefined}
       onClick={onChoose}
       aria-pressed={isWorn}
-      aria-label={
-        open ? item.name : `${item.name}, ${fillText(texts.locked, { lock })}`
-      }
+      aria-label={open ? name : `${name}, ${fillText(texts.locked, { lock })}`}
       className={`relative flex min-h-44 w-full flex-col items-center justify-center gap-1 rounded-3xl border-[3px] p-3 text-center ${
         isWorn
           ? "border-ink bg-action-soft shadow-pop"
@@ -55,7 +57,7 @@ export function ItemCard({
       <span
         className={`font-ui text-base leading-tight font-bold ${open ? "" : "text-ink-soft"}`}
       >
-        {item.name}
+        {name}
       </span>
       {!open && (
         <span className="flex items-center gap-1 rounded-full border-2 border-ink/30 bg-paper px-2 font-ui text-sm font-bold">

@@ -3,7 +3,9 @@
 import { useCallback, useMemo, useState } from "react";
 import { useOutfit } from "@/hooks/useOutfit";
 import { useStars } from "@/hooks/useStars";
+import { useLang } from "@/hooks/useLang";
 import { badges, earnedBadges } from "@/lib/badges";
+import { localizeBadge } from "@/lib/i18n/content";
 import { totalStars } from "@/lib/courseProgress";
 import { fillText } from "@/lib/fillText";
 import { wearItem } from "@/lib/outfitStore";
@@ -24,6 +26,7 @@ export function Wardrobe({ texts }: { texts: WardrobeTexts }) {
     [stars],
   );
   const isOpen = (item: OutfitItem) => isItemOpen(item, total, badgeIds);
+  const lang = useLang();
   const [toast, setToast] = useState<string | null>(null);
   const hideToast = useCallback(() => setToast(null), []);
 
@@ -34,7 +37,11 @@ export function Wardrobe({ texts }: { texts: WardrobeTexts }) {
     if (!unlockSecret("stylist")) return;
     const badge = badges.find(({ id }) => id === "stylist");
     setTimeout(() => playSound("badge"), 250);
-    setToast(fillText(texts.newSecretBadge, { badge: badge?.name ?? "" }));
+    setToast(
+      fillText(texts.newSecretBadge, {
+        badge: badge ? localizeBadge(badge, lang).name : "",
+      }),
+    );
   };
 
   return (

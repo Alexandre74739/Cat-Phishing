@@ -1,6 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
+import { LangSwitch } from "@/_components/layout/LangSwitch";
 import { Button } from "@/_components/ui/Button";
 import { usePlayers } from "@/hooks/usePlayers";
 import type { PlayerTexts } from "@/lib/playerTexts";
@@ -67,6 +68,12 @@ export function PlayersView({
         >
           {texts.players.login}
         </Button>
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <span className="font-ui text-lg font-bold">
+            {texts.players.language}
+          </span>
+          <LangSwitch label={texts.players.language} />
+        </div>
       </div>
     </>
   );

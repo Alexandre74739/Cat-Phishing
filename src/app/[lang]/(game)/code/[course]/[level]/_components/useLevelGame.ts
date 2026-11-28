@@ -1,10 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useLang } from "@/hooks/useLang";
 import { useProgramRunner } from "@/hooks/useProgramRunner";
 import { earnedBadges } from "@/lib/badges";
 import { countBlocks, type Block } from "@/lib/blocks";
 import { levelKey, type Course } from "@/lib/courses";
+import { localizeBadge } from "@/lib/i18n/content";
 import { buildWorld } from "@/lib/levels";
 import { markHackTrained } from "@/lib/hackPassStore";
 import { getStars, recordKey, saveStars } from "@/lib/progress";
@@ -20,6 +22,7 @@ type Win = {
 };
 
 export function useLevelGame(course: Course, number: number) {
+  const lang = useLang();
   const level = course.levels[number - 1];
   const initialWorld = useMemo(() => buildWorld(level), [level]);
   const [fast, setFast] = useState(false);
@@ -47,7 +50,7 @@ export function useLevelGame(course: Course, number: number) {
     if (used < level.optimal) saveStars(recordKey(key), 1);
     const badges = earnedBadges(getStars())
       .filter((badge) => !before.includes(badge.id))
-      .map((badge) => badge.name);
+      .map((badge) => localizeBadge(badge, lang).name);
     const piece = newPiece(starsBefore, getStars());
     setTimeout(() => setWin({ stars, used, badges, piece }), 700);
   };

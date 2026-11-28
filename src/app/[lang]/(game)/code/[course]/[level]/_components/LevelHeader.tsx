@@ -1,5 +1,5 @@
 import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 import { Logo } from "@/_components/ui/Logo";
 import type { Course } from "@/lib/courses";
 import { routes } from "@/lib/navigation";
@@ -24,7 +24,7 @@ export function LevelHeader({ course, current, texts }: LevelHeaderProps) {
         {texts.back}
       </Link>
       <span className="hidden sm:block">
-        <Logo small />
+        <Logo label={texts.logo} small />
       </span>
       <LevelNav course={course} current={current} texts={texts} />
       <ScoreChips course={course} texts={texts} />

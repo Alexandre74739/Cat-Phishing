@@ -2,7 +2,9 @@
 
 import { useSecrets } from "@/hooks/useSecrets";
 import { useStars } from "@/hooks/useStars";
+import { useLang } from "@/hooks/useLang";
 import { badges } from "@/lib/badges";
+import { localizeBadge } from "@/lib/i18n/content";
 import { badgeLooks } from "./badgeLooks";
 
 export function BadgeList({
@@ -14,6 +16,7 @@ export function BadgeList({
   lockedLabel: string;
   secretLabel: string;
 }) {
+  const lang = useLang();
   const stars = useStars();
   const secrets = useSecrets();
 
@@ -26,7 +29,8 @@ export function BadgeList({
         {title}
       </h2>
       <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-        {badges.map((badge) => {
+        {badges.map((item) => {
+          const badge = localizeBadge(item, lang);
           const earned = badge.earned(stars, secrets);
           const isHidden = !earned && !!badge.hint;
           const { Icon, color } = badgeLooks[badge.id];

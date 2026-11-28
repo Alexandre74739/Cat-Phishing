@@ -2,7 +2,7 @@
 
 import { ArrowRight, RotateCcw, Star, Trophy } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 import { useEffect, useRef, type ReactNode } from "react";
 import { CatFace } from "@/_components/cat/CatFace";
 import { useDismiss } from "@/hooks/useDismiss";

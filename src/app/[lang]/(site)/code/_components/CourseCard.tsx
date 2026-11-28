@@ -2,7 +2,7 @@
 
 import { ArrowRight, Sparkles } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 import type { Course } from "@/lib/courses";
 import { levelHref } from "@/lib/navigation";
 import { playClickSound } from "@/lib/sound";

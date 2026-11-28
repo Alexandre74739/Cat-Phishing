@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { LangLink as Link } from "./LangLink";
 import type { ReactNode } from "react";
 import { playClickSound } from "@/lib/sound";
 import {

@@ -1,12 +1,14 @@
 import Image from "next/image";
-import Link from "next/link";
 import { routes } from "@/lib/navigation";
+import { LangLink } from "./LangLink";
 
-export function Logo({ small = false }: { small?: boolean }) {
+type LogoProps = { label: string; small?: boolean };
+
+export function Logo({ label, small = false }: LogoProps) {
   return (
-    <Link
+    <LangLink
       href={routes.home}
-      aria-label="Cat-phishing, home"
+      aria-label={label}
       className="flex shrink-0 items-center rounded-xl select-none"
     >
       <Image
@@ -18,6 +20,6 @@ export function Logo({ small = false }: { small?: boolean }) {
         sizes={small ? "136px" : "240px"}
         className={`${small ? "h-14" : "h-24"} w-auto`}
       />
-    </Link>
+    </LangLink>
   );
 }

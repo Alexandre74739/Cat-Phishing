@@ -1,0 +1,68 @@
+import type { CodeTexts } from "../en/code";
+
+export const code: CodeTexts = {
+  title: "Puzzles de code",
+  intro:
+    "{courses} parcours, {levels} niveaux chacun. Assemble des blocs de code pour guider le chat cube jusqu’au coffre au trésor : ramasse les gemmes, franchis les flux, saute la lave, zappe les bugs et esquive les virus !",
+  treasure: {
+    title: "La carte au trésor",
+    text: "Termine un parcours ci-dessous pour gagner un morceau de la carte. Trouve les {total} morceaux et {stars} étoiles pour ouvrir l’{world} !",
+    complete:
+      "La carte est complète ! Récolte maintenant {stars} étoiles pour ouvrir l’{world}.",
+    open: "La carte est complète ! L’{world} est ouverte : pars l’explorer !",
+    map: "Carte au trésor : {count} morceaux trouvés sur {total}",
+    pieces: "{count} / {total} morceaux",
+    stars: "Étoiles pour ouvrir l’{world}",
+    courses: "Parcours qui cachent un morceau de la carte",
+    done: "terminé",
+    newPiece: "Nouveau morceau !",
+    found: "Nouveau morceau de la carte trouvé : {course} !",
+    play: "Explorer l’{world}",
+  },
+  pager: {
+    label: "Pages des parcours",
+    page: "Page",
+    previous: "Page précédente",
+    next: "Page suivante",
+  },
+  courses: {
+    difficulty: ["Débutant", "Moyen", "Difficile", "Expert"],
+    level: "Niveau",
+    levels: "niveaux",
+    stars: "étoiles",
+    info: "Nouveaux blocs dans ce parcours",
+    newBlocks: "Nouveaux blocs dans ce parcours :",
+    start: "Commencer",
+    continue: "Continuer",
+    replay: "Rejouer",
+    startHere: "Commence ici !",
+    preview: "Aperçu de",
+    locked: {
+      text: "Un monde secret… Termine ces parcours et récolte {stars} étoiles pour le découvrir !",
+      stars: "étoiles",
+      done: "terminé",
+    },
+    blocks: {
+      forward: "avancer",
+      left: "tourner à gauche",
+      right: "tourner à droite",
+      turnAround: "faire demi-tour",
+      jump: "sauter",
+      wait: "attendre",
+      grab: "ramasser",
+      smash: "casser le spam",
+      bridge: "construire un pont",
+      open: "ouvrir la porte",
+      zap: "zapper le bug",
+      repeat: "répéter",
+      until: "répéter jusqu’au coffre",
+      if: "si",
+      ifElse: "si… sinon",
+    },
+  },
+  badges: {
+    title: "Mes badges",
+    lockedLabel: "Pour le débloquer :",
+    secretLabel: "Badge secret",
+  },
+};

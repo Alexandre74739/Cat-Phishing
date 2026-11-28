@@ -2,7 +2,9 @@
 
 import { Flag, Flame, KeyRound, MapPin, Route } from "lucide-react";
 import { motion } from "motion/react";
+import { useLang } from "@/hooks/useLang";
 import type { CourseLock } from "@/lib/courseProgress";
+import { courseTitle } from "@/lib/i18n/content";
 import { MapPiece } from "./MapPiece";
 
 const icons: Record<string, typeof MapPin> = {
@@ -27,6 +29,7 @@ export function TreasureMap({
   className = "size-48",
   delay = 0.4,
 }: TreasureMapProps) {
+  const lang = useLang();
   const complete = pieces.length > 0 && pieces.every(({ done }) => done);
   const order = pieces
     .map((piece, index) => ({ piece, index }))
@@ -43,7 +46,7 @@ export function TreasureMap({
         <MapPiece
           key={piece.slug}
           index={index}
-          title={piece.title}
+          title={courseTitle(piece.slug, piece.title, lang)}
           color={piece.color}
           Icon={icons[piece.slug] ?? MapPin}
           found={piece.done}

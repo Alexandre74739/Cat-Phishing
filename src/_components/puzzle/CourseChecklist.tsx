@@ -1,5 +1,9 @@
+"use client";
+
 import { Circle, CircleCheck } from "lucide-react";
+import { useLang } from "@/hooks/useLang";
 import type { CourseLock } from "@/lib/courseProgress";
+import { courseTitle } from "@/lib/i18n/content";
 
 type CourseChecklistProps = {
   courses: CourseLock["courses"];
@@ -14,6 +18,8 @@ export function CourseChecklist({
   label,
   className = "justify-center",
 }: CourseChecklistProps) {
+  const lang = useLang();
+
   return (
     <ul aria-label={label} className={`flex flex-wrap gap-2 ${className}`}>
       {courses.map((course) => (
@@ -26,7 +32,7 @@ export function CourseChecklist({
           ) : (
             <Circle size={18} strokeWidth={2.75} aria-hidden="true" />
           )}
-          {course.title}
+          {courseTitle(course.slug, course.title, lang)}
           {course.done && <span className="sr-only">{doneLabel}</span>}
         </li>
       ))}

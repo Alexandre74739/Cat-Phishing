@@ -3,7 +3,8 @@
 import { Cat, ShieldAlert, Smartphone, Zap } from "lucide-react";
 import { motion, useInView } from "motion/react";
 import { useRef } from "react";
-import { Button, type ButtonAction } from "@/_components/ui/Button";
+import { PrintCardsButton } from "@/_components/game/print/PrintCardsButton";
+import type { PrintTexts } from "@/_components/game/types";
 import { IconBurst } from "./IconBurst";
 
 type BannerProps = {
@@ -11,7 +12,7 @@ type BannerProps = {
   title: string;
   highlight: string;
   text: string;
-  action: ButtonAction;
+  print: PrintTexts;
 };
 
 const floatingIcons = [
@@ -34,7 +35,7 @@ const floatingIcons = [
 const pop = { type: "spring", stiffness: 260, damping: 18 } as const;
 const slant = "[clip-path:polygon(0_0,100%_0,100%_calc(100%-40px),0_100%)]";
 
-export function Banner({ id, title, highlight, text, action }: BannerProps) {
+export function Banner({ id, title, highlight, text, print }: BannerProps) {
   const highlightRef = useRef<HTMLSpanElement>(null);
   const burst = useInView(highlightRef, { once: true, amount: "all" });
 
@@ -100,9 +101,12 @@ export function Banner({ id, title, highlight, text, action }: BannerProps) {
               {text}
             </p>
           </div>
-          <Button {...action} className="w-full shrink-0 sm:w-auto">
-            {action.label}
-          </Button>
+          <PrintCardsButton
+            texts={print}
+            variant="orange"
+            showLabel
+            className="w-full shrink-0 sm:w-auto"
+          />
         </motion.div>
       </div>
     </section>

@@ -2,8 +2,6 @@
 
 import { ArrowRight, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import { PlayerMenu } from "@/_components/player/PlayerMenu";
 import type { ButtonIcon } from "@/_components/ui/Button";
@@ -12,8 +10,10 @@ import {
   InstallButton,
   type InstallTexts,
 } from "@/_components/ui/InstallButton";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 import { Logo } from "@/_components/ui/Logo";
 import { useDismiss } from "@/hooks/useDismiss";
+import { useLocalPathname } from "@/hooks/useLang";
 import type { PlayerTexts } from "@/lib/playerTexts";
 import { playClickSound } from "@/lib/sound";
 
@@ -22,14 +22,16 @@ type HeaderLink = { label: string; href: string };
 type HeaderPage = HeaderLink & { icon: ButtonIcon };
 
 type HeaderProps = {
+  logo: string;
   pages: HeaderPage[];
   sections: { title: string; links: HeaderLink[] };
   install: InstallTexts;
   players: PlayerTexts;
-  menu: { open: string; close: string };
+  menu: { open: string; close: string; pages: string; main: string };
 };
 
 export function Header({
+  logo,
   pages,
   sections,
   install,
@@ -37,7 +39,7 @@ export function Header({
   menu,
 }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useLocalPathname();
   const box = useRef<HTMLElement>(null);
   const close = () => setIsOpen(false);
   const isCurrent = (href: string) =>
@@ -49,8 +51,8 @@ export function Header({
     <header ref={box} className="fixed inset-x-0 top-0 z-40">
       <div className="relative z-10 border-b-[3px] border-ink bg-paper">
         <div className="mx-auto flex h-18 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:justify-items-start">
-          <Logo small />
-          <nav aria-label="Pages" className="hidden lg:block">
+          <Logo label={logo} small />
+          <nav aria-label={menu.pages} className="hidden lg:block">
             <ul className="flex items-center gap-6">
               {pages.map((page) => (
                 <li key={page.href}>
@@ -95,7 +97,7 @@ export function Header({
         {isOpen && (
           <motion.nav
             id="mobile-menu"
-            aria-label="Main"
+            aria-label={menu.main}
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}

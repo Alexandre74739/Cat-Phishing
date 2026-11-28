@@ -4,7 +4,9 @@ import { Star } from "lucide-react";
 import dynamic from "next/dynamic";
 import { CatPortrait } from "@/_components/cat/CatPortrait";
 import { ProgressBar } from "@/_components/ui/ProgressBar";
+import { useLang } from "@/hooks/useLang";
 import { fillText } from "@/lib/fillText";
+import { itemName } from "@/lib/i18n/content";
 import { nextGift, type Outfit } from "@/lib/outfits";
 import type { WardrobeTexts } from "./types";
 
@@ -20,6 +22,7 @@ type OutfitPreviewProps = {
 };
 
 export function OutfitPreview({ outfit, stars, texts }: OutfitPreviewProps) {
+  const lang = useLang();
   const gift = nextGift(stars);
   const portrait = (
     <div className="grid h-full place-items-center">
@@ -51,7 +54,9 @@ export function OutfitPreview({ outfit, stars, texts }: OutfitPreviewProps) {
       {gift ? (
         <div className="toon rounded-3xl bg-paper p-4">
           <p className="flex items-center justify-between gap-3 font-ui text-lg font-bold">
-            <span>{fillText(texts.nextGift, { item: gift.name })}</span>
+            <span>
+              {fillText(texts.nextGift, { item: itemName(gift, lang) })}
+            </span>
             <span className="flex shrink-0 items-center gap-1">
               <Star
                 size={18}

@@ -1,13 +1,15 @@
 import { Footer } from "@/_components/layout/Footer";
 import { Header } from "@/_components/layout/Header";
-import { footerTexts, headerTexts } from "@/lib/siteChrome";
+import { getTexts } from "@/lib/i18n/lang";
 
-export default function SiteLayout({ children }: LayoutProps<"/">) {
+export default async function SiteLayout({ children }: LayoutProps<"/[lang]">) {
+  const { header, footer } = await getTexts();
+
   return (
     <>
-      <Header {...headerTexts} />
+      <Header {...header} />
       {children}
-      <Footer {...footerTexts} />
+      <Footer {...footer} />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 
 type LegalLink = { label: string; href: string };
 

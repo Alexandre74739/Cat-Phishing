@@ -2,7 +2,7 @@
 
 import { Lock, Star } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 import { useStars } from "@/hooks/useStars";
 import { isLevelOpen, levelStars } from "@/lib/courseProgress";
 import type { Course } from "@/lib/courses";

@@ -5,19 +5,17 @@ import { Button } from "@/_components/ui/Button";
 import { CheckList } from "@/_components/ui/CheckList";
 import { CloseButton } from "@/_components/ui/CloseButton";
 import { useDismiss } from "@/hooks/useDismiss";
-import {
-  cardLanguages,
-  printPapers,
-  printSheets,
-  type CardLanguage,
-} from "@/lib/cards";
+import { useLang } from "@/hooks/useLang";
+import { printPapers, printSheets } from "@/lib/cards";
+import { locales, type Locale } from "@/lib/i18n/config";
 import { GameCard } from "../cards/GameCard";
 import type { PrintTexts } from "../types";
 
 type PrintDialogProps = { texts: PrintTexts; onClose: () => void };
 
 export function PrintDialog({ texts, onClose }: PrintDialogProps) {
-  const [lang, setLang] = useState<CardLanguage>("en");
+  const siteLang = useLang();
+  const [lang, setLang] = useState<Locale>(siteLang);
   const box = useRef<HTMLDivElement>(null);
   useDismiss(true, onClose, { box });
 
@@ -50,7 +48,7 @@ export function PrintDialog({ texts, onClose }: PrintDialogProps) {
           aria-labelledby="print-language"
           className="grid grid-cols-2 gap-3"
         >
-          {cardLanguages.map((option) => (
+          {locales.map((option) => (
             <button
               key={option}
               type="button"

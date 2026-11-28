@@ -1,4 +1,5 @@
-import type { CardId, CardLanguage, PrintPaper } from "@/lib/cards";
+import type { CardId, PrintPaper } from "@/lib/cards";
+import type { Locale } from "@/lib/i18n/config";
 
 export type SlideIcon =
   "setup" | "call" | "catware" | "breach" | "cards" | "win";
@@ -31,7 +32,7 @@ export type PrintTexts = {
   title: string;
   intro: string;
   language: string;
-  languages: Record<CardLanguage, string>;
+  languages: Record<Locale, string>;
   paper: string;
   papers: Record<PrintPaper, string>;
   tips: string[];

@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
 import { Footer } from "@/_components/layout/Footer";
 import { Header } from "@/_components/layout/Header";
-import { lostTexts } from "@/lib/lostTexts";
-import { footerTexts, headerTexts } from "@/lib/siteChrome";
+import { getTexts } from "@/lib/i18n/lang";
 import { LostScene } from "./_components/LostScene";
 
-export const metadata: Metadata = {
-  title: "Page not found · Cat-phishing",
-};
+export async function generateMetadata() {
+  const { meta } = await getTexts();
+  return { title: `${meta.notFound.title} · ${meta.site}` };
+}
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { header, footer, lost } = await getTexts();
+
   return (
     <>
-      <Header {...headerTexts} />
-      <LostScene texts={lostTexts} />
-      <Footer {...footerTexts} />
+      <Header {...header} />
+      <LostScene texts={lost} />
+      <Footer {...footer} />
     </>
   );
 }

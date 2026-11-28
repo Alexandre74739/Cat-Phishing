@@ -15,7 +15,7 @@ The app has two goals:
 1. Run the game session (players, turns, who holds the bomb).
 2. Make players love the **algorithm part**: 3D block-coding puzzles, inspired by CuboCode, that they want to replay.
 
-The app is **100% in English** (UI, content, code).
+The site is available in **English** (default, at the root) and **French** (under `/fr`). Code is in English. Videos, the game name and the card titles stay in English in every language.
 
 ### Team
 
@@ -79,7 +79,7 @@ The block-coding part is based on **CuboCode** (`github.com/Alexandre74739/Jeux-
 ### Structure
 
 ```
-src/app/                 routes; each route keeps its own components in _components/ or _sections/
+src/app/[lang]/          routes (every page sits under the language segment); each route keeps its own components in _components/ or _sections/
 src/_components/         shared components
   ui/                    buttons, logo, icons, generic UI
   layout/                header, footer, page shells
@@ -99,7 +99,9 @@ scripts/                 build / verification scripts
 - Game rules and puzzle logic go in `src/lib/`, as pure functions with no React.
 - **Page content is passed as props from `page.tsx` / `layout.tsx`.** Sections and components never hardcode their texts (titles, paragraphs, button labels, links).
 - Path alias `@/*` → `src/*`. Relative imports (`./`, `../`) only inside the same route, the same component folder (and its sub-folders) or `lib/`.
-- Code, identifiers, comments and UI text are in **English**.
+- Code, identifiers and comments are in **English**.
+- UI text lives in `src/lib/i18n/en/` and `src/lib/i18n/fr/`, one file per area with the same type: every text added in English must be added in French too. Data texts (courses, levels, badges, outfits, avatars) are translated by id in `src/lib/i18n/fr/content.ts` and `fr/courses.ts`.
+- Server components read texts with `getTexts()` / `getLang()` (`src/lib/i18n/lang.ts`); client components use `useLang()`. Internal links go through `LangLink` (or `Button`), which adds the `/fr` prefix.
 - **No comments by default**, no JSDoc. Names must make the code readable. Write a comment only for an important architectural choice or a strong decision that constrains what comes next (e.g. "sounds are synthesized with Web Audio, no audio files"), in one short line.
 - No dead code, no commented-out code, no `console.log` left behind.
 

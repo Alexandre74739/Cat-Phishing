@@ -1,7 +1,9 @@
 "use client";
 
 import { Avatar } from "@/_components/ui/Avatar";
+import { useLang } from "@/hooks/useLang";
 import { avatars } from "@/lib/avatars";
+import { avatarName } from "@/lib/i18n/content";
 
 type AvatarPickerProps = {
   label: string;
@@ -10,6 +12,8 @@ type AvatarPickerProps = {
 };
 
 export function AvatarPicker({ label, value, onChange }: AvatarPickerProps) {
+  const lang = useLang();
+
   return (
     <fieldset className="mt-4 text-left">
       <legend className="font-ui text-lg font-bold">{label}</legend>
@@ -22,7 +26,7 @@ export function AvatarPicker({ label, value, onChange }: AvatarPickerProps) {
               value={avatar.id}
               checked={value === avatar.id}
               onChange={() => onChange(avatar.id)}
-              aria-label={avatar.name}
+              aria-label={avatarName(avatar, lang)}
               className="peer sr-only"
             />
             <span className="grid aspect-square place-items-center rounded-2xl border-[3px] border-transparent peer-checked:border-ink peer-checked:bg-mint peer-focus-visible:outline-4 peer-focus-visible:outline-grape">

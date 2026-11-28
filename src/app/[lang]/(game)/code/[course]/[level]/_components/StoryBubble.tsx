@@ -3,7 +3,9 @@
 import { Volume2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { CatFace, type CatMood } from "@/_components/cat/CatFace";
+import { useLang } from "@/hooks/useLang";
 import type { Course, Level } from "@/lib/courses";
+import { localeTags } from "@/lib/i18n/config";
 import { speak } from "@/lib/speech";
 import type { LevelTexts } from "./types";
 
@@ -19,6 +21,7 @@ type StoryBubbleProps = {
 
 export function StoryBubble(props: StoryBubbleProps) {
   const { course, level, number, message, mood, texts } = props;
+  const lang = useLang();
 
   return (
     <div className="flex items-start gap-2">
@@ -62,7 +65,7 @@ export function StoryBubble(props: StoryBubbleProps) {
           type="button"
           aria-label={texts.listen}
           title={texts.listen}
-          onClick={() => speak(message)}
+          onClick={() => speak(message, localeTags[lang])}
           className="toon pressable absolute top-2 right-2 grid size-9 place-items-center rounded-full bg-sky text-ink"
         >
           <Volume2 size={18} strokeWidth={2.5} aria-hidden="true" />

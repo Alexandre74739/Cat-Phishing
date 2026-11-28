@@ -1,45 +1,47 @@
 import type { ComponentProps } from "react";
 import type { Footer } from "@/_components/layout/Footer";
 import type { Header } from "@/_components/layout/Header";
-import { installGuide } from "./installGuide";
-import { routes } from "./navigation";
-import { playerTexts } from "./playerTexts";
+import { routes } from "../../navigation";
+import { install } from "./install";
+import { player } from "./player";
 
-const sections = [
-  { id: "about", label: "About" },
-  { id: "game", label: "The game" },
-  { id: "puzzles", label: "Puzzles" },
-  { id: "faq", label: "FAQ" },
+const sectionLinks = [
+  { label: "About", href: "/#about" },
+  { label: "The game", href: "/#game" },
+  { label: "Puzzles", href: "/#puzzles" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
-const sectionLinks = sections.map((section) => ({
-  label: section.label,
-  href: `/#${section.id}`,
-}));
+const logo = "Cat-phishing, home";
 
-const install = {
-  label: "Install the app",
-  help: {
-    dialogLabel: "How to install the app",
-    closeLabel: "Close",
-    edgeLabel: "Or: open in Edge",
-    guide: installGuide,
-  },
-};
-
-export const headerTexts: ComponentProps<typeof Header> = {
+export const header: ComponentProps<typeof Header> = {
+  logo,
   pages: [
     { label: "Play", href: routes.play, icon: "play" },
     { label: "Code puzzles", href: routes.code, icon: "code" },
     { label: "Cosplay", href: routes.cosplay, icon: "cat" },
   ],
   sections: { title: "Discover the game", links: sectionLinks },
-  install,
-  players: playerTexts,
-  menu: { open: "Open menu", close: "Close menu" },
+  install: {
+    label: "Install the app",
+    help: {
+      dialogLabel: "How to install the app",
+      closeLabel: "Close",
+      edgeLabel: "Or: open in Edge",
+      guide: install,
+    },
+  },
+  players: player,
+  menu: {
+    open: "Open menu",
+    close: "Close menu",
+    pages: "Pages",
+    main: "Main",
+  },
 };
 
-export const footerTexts: ComponentProps<typeof Footer> = {
+export const footer: ComponentProps<typeof Footer> = {
+  logo,
   tagline:
     "The party card game where cats pass a virus around the table. One phone, all your friends.",
   action: {
@@ -65,6 +67,7 @@ export const footerTexts: ComponentProps<typeof Footer> = {
     members: ["Alexandre-Philippe Perez", "Sabry Cheribet", "Lina Fil"],
   },
   copyright: "© 2026 Cat-phishing",
+  legalTitle: "Legal",
   legal: [
     { label: "Legal notice", href: routes.legalNotice },
     { label: "Privacy policy", href: routes.privacy },

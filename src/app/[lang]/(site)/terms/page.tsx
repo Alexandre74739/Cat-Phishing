@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/_components/layout/LegalPage";
-import { termsTexts } from "@/lib/legal/terms";
+import { getTexts } from "@/lib/i18n/lang";
+import { pageMetadata } from "@/lib/i18n/metadata";
+import { routes } from "@/lib/navigation";
 
-export const metadata: Metadata = {
-  title: "Terms of use · Cat-phishing",
-  description: "The house rules of the Cat-phishing app.",
-};
+export const generateMetadata = () => pageMetadata("terms", routes.terms);
 
-export default function TermsPage() {
-  return <LegalPage {...termsTexts} />;
+export default async function TermsPage() {
+  const { terms } = await getTexts();
+
+  return <LegalPage {...terms} />;
 }

@@ -1,13 +1,15 @@
 "use client";
 
 import { ArrowRight, Map as MapIcon } from "lucide-react";
-import Link from "next/link";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 import { useEffect, useState } from "react";
 import { CourseChecklist } from "@/_components/puzzle/CourseChecklist";
 import { TreasureMap } from "@/_components/puzzle/map/TreasureMap";
+import { useLang } from "@/hooks/useLang";
 import { useStars } from "@/hooks/useStars";
 import { isUnlocked } from "@/lib/courseProgress";
 import { fillText } from "@/lib/fillText";
+import { courseTitle } from "@/lib/i18n/content";
 import { levelHref } from "@/lib/navigation";
 import { playClickSound, playSound } from "@/lib/sound";
 import {
@@ -22,6 +24,7 @@ import type { TreasureTexts } from "./types";
 
 export function TreasureSection({ texts }: { texts: TreasureTexts }) {
   const status = mapStatus(useStars());
+  const lang = useLang();
   const [seen] = useState(getSeenPieces);
   const found = status?.courses.filter(({ done }) => done) ?? [];
   const fresh = found.filter(({ slug }) => !seen.includes(slug));
@@ -40,8 +43,10 @@ export function TreasureSection({ texts }: { texts: TreasureTexts }) {
     count: found.length,
     total: status.courses.length,
     stars: status.stars.need,
-    world: secretCourse.title,
-    course: fresh.map(({ title }) => title).join(", "),
+    world: courseTitle(secretCourse.slug, secretCourse.title, lang),
+    course: fresh
+      .map(({ slug, title }) => courseTitle(slug, title, lang))
+      .join(", "),
   };
   const unlocked = isUnlocked(status);
   const text = unlocked

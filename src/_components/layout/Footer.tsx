@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Button, type ButtonAction } from "@/_components/ui/Button";
+import { LangLink as Link } from "@/_components/ui/LangLink";
 import { Logo } from "@/_components/ui/Logo";
 
 type FooterLink = { label: string; href: string };
@@ -8,22 +8,26 @@ type FooterLink = { label: string; href: string };
 type FooterGroup = { title: string; links: FooterLink[] };
 
 type FooterProps = {
+  logo: string;
   tagline: string;
   action: ButtonAction;
   groups: FooterGroup[];
   team: { title: string; members: string[] };
   copyright: string;
+  legalTitle: string;
   legal: FooterLink[];
 };
 
 const slant = "[clip-path:polygon(0_40px,100%_0,100%_100%,0_100%)]";
 
 export function Footer({
+  logo,
   tagline,
   action,
   groups,
   team,
   copyright,
+  legalTitle,
   legal,
 }: FooterProps) {
   return (
@@ -31,7 +35,7 @@ export function Footer({
       <div className={`bg-lilac px-4 pt-20 pb-12 sm:px-6 ${slant}`}>
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-4">
-            <Logo />
+            <Logo label={logo} />
             <p className="max-w-sm text-lg font-semibold text-ink">{tagline}</p>
             <Button {...action} className="w-full max-w-sm sm:w-fit">
               {action.label}
@@ -66,7 +70,7 @@ export function Footer({
       <div className="px-4 py-5 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-center font-ui font-semibold text-paper sm:flex-row sm:text-left">
           <p>{copyright}</p>
-          <nav aria-label="Legal">
+          <nav aria-label={legalTitle}>
             <ul className="flex flex-wrap justify-center gap-x-5">
               {legal.map((link) => (
                 <li key={link.href}>

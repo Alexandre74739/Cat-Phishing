@@ -5,9 +5,11 @@ import { WinDialog } from "@/_components/puzzle/WinDialog";
 import { WorldView } from "@/_components/puzzle/WorldView";
 import { MapReward } from "@/_components/puzzle/map/MapReward";
 import { ProgramEditor } from "@/_components/puzzle/editor/ProgramEditor";
+import { useLang } from "@/hooks/useLang";
 import { useStars } from "@/hooks/useStars";
 import { courseLock } from "@/lib/courseProgress";
 import { courses } from "@/lib/courses";
+import { localizeCourse } from "@/lib/i18n/content";
 import { LevelHeader } from "./LevelHeader";
 import { LockedLevel } from "./LockedLevel";
 import { RunControls } from "./RunControls";
@@ -24,7 +26,7 @@ type LevelGameProps = {
 };
 
 export function LevelGame({ courseIndex, number, texts }: LevelGameProps) {
-  const course = courses[courseIndex];
+  const course = localizeCourse(courses[courseIndex], useLang());
   const game = useLevelGame(course, number);
   const lock = courseLock(course, useStars());
   if (lock)

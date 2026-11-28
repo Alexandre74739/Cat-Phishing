@@ -1,24 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/_components/ui/Button";
+import { createPortal } from "react-dom";
+import { Button, type ButtonVariant } from "@/_components/ui/Button";
 import type { PrintTexts } from "../types";
 import { PrintDialog } from "./PrintDialog";
 
-export function PrintCardsButton({ texts }: { texts: PrintTexts }) {
+type PrintCardsButtonProps = {
+  texts: PrintTexts;
+  showLabel?: boolean;
+  variant?: ButtonVariant;
+  className?: string;
+};
+
+export function PrintCardsButton({
+  texts,
+  showLabel = false,
+  variant = "paper",
+  className,
+}: PrintCardsButtonProps) {
   const [open, setOpen] = useState(false);
 
   return (
     <>
       <Button
-        variant="paper"
+        variant={variant}
         icon="print"
         expanded={open}
+        className={className}
         onClick={() => setOpen(true)}
       >
-        <span className="sr-only">{texts.open}</span>
+        <span className={showLabel ? "" : "sr-only"}>{texts.open}</span>
       </Button>
-      {open && <PrintDialog texts={texts} onClose={() => setOpen(false)} />}
+      {open &&
+        createPortal(
+          <PrintDialog texts={texts} onClose={() => setOpen(false)} />,
+          document.body,
+        )}
     </>
   );
 }

@@ -2,12 +2,12 @@
 export const canSpeak = () =>
   typeof window !== "undefined" && "speechSynthesis" in window;
 
-export function speak(text: string) {
+export function speak(text: string, lang: string) {
   if (!canSpeak()) return;
   const synth = window.speechSynthesis;
   synth.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "en-US";
+  utterance.lang = lang;
   utterance.rate = 0.95;
   synth.speak(utterance);
 }

@@ -2,8 +2,10 @@
 
 import { motion } from "motion/react";
 import { useEffect } from "react";
+import { useLang } from "@/hooks/useLang";
 import { useStars } from "@/hooks/useStars";
 import { fillText } from "@/lib/fillText";
+import { courseTitle } from "@/lib/i18n/content";
 import { playSound } from "@/lib/sound";
 import { mapStatus, secretCourse } from "@/lib/treasureMap";
 import { TreasureMap } from "./TreasureMap";
@@ -21,6 +23,7 @@ type MapRewardProps = {
 
 export function MapReward({ piece, texts }: MapRewardProps) {
   const status = mapStatus(useStars());
+  const lang = useLang();
 
   useEffect(() => {
     const timer = setTimeout(() => playSound("badge"), 1900);
@@ -32,7 +35,7 @@ export function MapReward({ piece, texts }: MapRewardProps) {
   const values = {
     count,
     total: status.courses.length,
-    world: secretCourse.title,
+    world: courseTitle(secretCourse.slug, secretCourse.title, lang),
   };
   const text = count === values.total ? texts.complete : texts.found;
 

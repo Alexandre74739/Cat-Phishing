@@ -7,6 +7,7 @@ import type { FailReason } from "@/lib/runtime";
 
 export type LevelTexts = {
   nav: {
+    logo: string;
     back: string;
     levels: string;
     level: string;

@@ -4,5 +4,3 @@ export const contactLink = {
   label: contactEmail,
   href: `mailto:${contactEmail}`,
 };
-
-export const updated = "Last updated: November 25, 2026";

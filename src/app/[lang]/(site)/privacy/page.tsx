@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import { LegalPage } from "@/_components/layout/LegalPage";
-import { privacyTexts } from "@/lib/legal/privacy";
+import { getTexts } from "@/lib/i18n/lang";
+import { pageMetadata } from "@/lib/i18n/metadata";
+import { routes } from "@/lib/navigation";
 
-export const metadata: Metadata = {
-  title: "Privacy policy · Cat-phishing",
-  description: "What data Cat-phishing keeps, why, and how to delete it.",
-};
+export const generateMetadata = () => pageMetadata("privacy", routes.privacy);
 
-export default function PrivacyPage() {
-  return <LegalPage {...privacyTexts} />;
+export default async function PrivacyPage() {
+  const { privacy } = await getTexts();
+
+  return <LegalPage {...privacy} />;
 }

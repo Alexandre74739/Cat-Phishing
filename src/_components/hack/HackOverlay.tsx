@@ -1,7 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useSyncExternalStore } from "react";
+import { useLocalPathname } from "@/hooks/useLang";
 import { usePlayers } from "@/hooks/usePlayers";
 import { useShowAdmin } from "@/hooks/useShowAdmin";
 import { useShowSignal } from "@/hooks/useShowSignal";
@@ -22,7 +22,7 @@ import { useHackStage } from "./useHackStage";
 
 // Presentation effect driven from /backstage: every phone polls the show state, the admin account is never hacked.
 export function HackOverlay({ texts }: { texts: HackTexts }) {
-  const pathname = usePathname();
+  const pathname = useLocalPathname();
   const signal = useShowSignal(!pathname.startsWith(routes.backstage));
   const stage = useHackStage(signal);
   const { active } = usePlayers();
