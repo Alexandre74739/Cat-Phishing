@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { Toggle } from "@/_components/layout/Toggle";
+import { Toggle } from "@/_components/ui/Toggle";
 import { Button } from "@/_components/ui/Button";
 import { usePlayers } from "@/hooks/usePlayers";
 import type { PlayerTexts } from "@/lib/playerTexts";
